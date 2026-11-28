@@ -1,62 +1,47 @@
 # RupeeLens
 
-RupeeLens is a TypeScript dashboard for studying UPI transaction risk, security logs, and Indian Union Budget data in one place.
+A browser-based TypeScript dashboard for exploring synthetic UPI transaction risk, security logs, and Indian Union Budget data. All processing and model training run locally in your browser.
 
 [Open the live app](https://deepusleepy.github.io/RupeeLens/)
 
-## What it does
+## What it includes
 
-### Transaction analysis
+### Transaction risk
 
-- Generates synthetic UPI transactions with adjustable fraud rates
-- Scores individual transactions with two real in-browser models: a logistic regression and a decision forest, trained on the generated dataset
-- Filters and exports transaction data
-- Handles batch CSV scoring
-- Shows live validation metrics, feature importance, a confusion matrix, and a real ROC curve computed from a held-out test split
+- Generates synthetic UPI transactions with adjustable fraud rates.
+- Trains a logistic regression model and a decision forest in the browser on the generated dataset, then scores single transactions or uploaded CSV batches.
+- Computes validation metrics, feature importance, a confusion matrix, and an ROC curve on a held-out test split.
+- Filters and exports transaction tables.
 
-### Security log analysis
+### Security logs
 
-- Works with login, session, authentication, request, and service logs
-- Accepts a separate CSV for each log family
-- Detects brute-force attempts, credential retries, request floods, long sessions, and suspended services
-- Includes anomaly queues, hourly trends, a day-by-hour heatmap, and downloadable reports
+- Accepts separate CSV uploads for login, session, authentication, request, and service logs.
+- Flags brute-force attempts, credential retries, request floods, long sessions, and suspended services.
+- Shows anomaly queues, hourly trends, a day-by-hour heatmap, and downloadable reports.
 
-### Budget analysis
+### Union Budget
 
-- Covers five ministries from FY2014-15 to FY2024-25
-- Includes selected figures from the Union Budget 2026-27
-- Compares allocations, shares, year-on-year changes, and ministry trends
-- Provides linear and polynomial projections with approximate confidence bands
-- Supports custom CSV files, simple text queries, and spreadsheet exports
+- Tracks five ministries from FY2014-15 to FY2024-25, plus selected figures from Union Budget 2026-27 linked to the Ministry of Finance [Budget at a Glance](https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf) document.
+- Compares allocations, shares, year-on-year changes, and ministry trends.
+- Plots linear and polynomial projections with approximate confidence bands.
+- Supports custom CSV uploads, text queries, and spreadsheet exports.
 
-## Data and limitations
+## Data and limits
 
-The transaction and security records included with the project are synthetic. Uploaded files are processed in the browser and are not stored by the app.
+- Included transaction and security records are synthetic.
+- Uploaded CSV files stay in your browser and are not sent to a server or stored.
+- The transaction models demonstrate feature encoding, training, and held-out validation on synthetic data only. Do not use them to approve or block real payments.
+- Budget numbers are estimates, not actual expenditure.
 
-The transaction models are trained live in your browser on the synthetic dataset. They demonstrate the full modeling pipeline (feature encoding, training, held-out validation) but learn from synthetic patterns only, and should not be used to approve or block real payments.
+## Stack
 
-Budget figures are estimates, not actual expenditure. The 2026-27 figures link back to the Government of India, Ministry of Finance source document: [Budget at a Glance](https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf).
-
-## Tech stack
-
-- React 19
-- TypeScript (strict)
-- Vite
-- Tailwind CSS
-- Plain CSS and Canvas charts
-- In-browser machine learning (no server, no data leaves the page)
-
-## Features
-
-- Light and dark themes (dark is true black), persisted across visits
-- Keyboard-navigable tabs, skip link, ARIA-correct tables and dialogs
-- Toggle switches and chip selectors, page transitions, reduced-motion support
-- Table pagination and row-count indicators for large datasets
-- CSV uploads with header validation and inline error messages
+- React 19, strict TypeScript, Vite, and Tailwind CSS
+- Plain CSS and HTML Canvas charts
+- In-browser ML with light and true-black dark themes, keyboard navigation, CSV header validation, and table pagination
 
 ## Run locally
 
-Node.js 22.13 or newer is required.
+Requires Node.js 22.13 or newer.
 
 ```bash
 git clone https://github.com/Deepusleepy/RupeeLens.git
@@ -65,7 +50,7 @@ npm install
 npm run dev
 ```
 
-The local app runs at <http://localhost:5173/RupeeLens/>.
+Open <http://localhost:5173/RupeeLens/>.
 
 ## Checks
 
@@ -77,12 +62,12 @@ npm test
 npm run test:integration
 ```
 
-`npm test` runs the fast unit tests. `npm run test:integration` builds the pages bundle and runs the HTML tests.
+`npm test` runs the unit tests. `npm run test:integration` builds the GitHub Pages bundle and runs the HTML checks.
 
-## Project status
+## Status
 
-This is a student project and an analytical prototype. Using it with real payment data would require authentication, access controls, encrypted storage, rate limiting, audit logs, monitoring, model validation, and a proper security review.
+RupeeLens is a student project and analytical prototype, not production payment or security software.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
